@@ -1,0 +1,19 @@
+<tr id="invoice-{{ invoice.pk }}">
+  <td><a href="{% url 'invoice-detail' invoice.pk %}">{{ invoice.number }}</a></td>
+  <td>{{ invoice.client.name }}</td>
+  <td>{{ invoice.issue_date|date:"d M Y" }}</td>
+  <td>{% if invoice.is_overdue %}<span class="late">{{ invoice.due_date|date:"d M Y" }}</span>{% else %}{{ invoice.due_date|date:"d M Y" }}{% endif %}</td>
+  <td class="num">{{ invoice.total }}</td>
+  <td><span class="badge {{ invoice.status }}">{{ invoice.get_status_display }}</span></td>
+  <td>
+    <form hx-post="{% url 'invoice-status' invoice.pk %}" hx-target="#invoice-{{ invoice.pk }}" hx-swap="outerHTML">
+      {% csrf_token %}
+      <select name="status" onchange="this.form.requestSubmit()">
+        {% for value, label in invoice.Status.choices %}
+          <option value="{{ value }}" {% if invoice.status == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </form>
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+  </td>
+</tr>

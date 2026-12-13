@@ -1,0 +1,12 @@
+<table>
+  <thead>
+    <tr><th>Number</th><th>Client</th><th>Issued</th><th>Due</th><th class="num">Total</th><th>Status</th><th>Move to</th></tr>
+  </thead>
+  <tbody>
+    {% for invoice in invoices %}
+      {% include "billing/_invoice_row.html" %}
+    {% empty %}
+      <tr><td colspan="7" class="muted">No invoices yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>

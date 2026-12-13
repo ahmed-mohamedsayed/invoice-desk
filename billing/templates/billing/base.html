@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Invoice desk{% endblock %}</title>
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+  <style>
+    body { font: 15px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f7f8fa; color: #16181d; }
+    header { background: #0f172a; color: #fff; padding: 14px 24px; display: flex; gap: 20px; align-items: baseline; }
+    header a { color: #fff; text-decoration: none; font-weight: 600; }
+    main { max-width: 1000px; margin: 0 auto; padding: 24px; }
+    .card { background: #fff; border: 1px solid #e4e7eb; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    .counters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .counter { background: #fff; border: 1px solid #e4e7eb; border-radius: 8px; padding: 8px 14px; min-width: 100px; }
+    .counter b { display: block; font-size: 20px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #eef0f3; }
+    th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #5b6470; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    input, select, textarea { font: inherit; padding: 6px 8px; border: 1px solid #cfd5dc; border-radius: 6px; background: #fff; width: 100%; box-sizing: border-box; }
+    button { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid #1d4ed8; background: #1d4ed8; color: #fff; cursor: pointer; }
+    button.ghost { background: #fff; color: #1d4ed8; }
+    .muted { color: #6b7280; font-size: 13px; }
+    .badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .draft { background: #eef2f7; color: #334155; }
+    .sent { background: #e0ecff; color: #1d4ed8; }
+    .paid { background: #e7f6ec; color: #166534; }
+    .void { background: #f1f1f1; color: #6b7280; }
+    .late { color: #9b1c1c; font-weight: 600; }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .error { color: #9b1c1c; font-size: 13px; }
+    .total-line { display: flex; justify-content: space-between; max-width: 320px; margin-left: auto; padding: 2px 0; }
+    .total-line b { font-size: 17px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="{% url 'invoice-list' %}">Invoice desk</a>
+    <a href="{% url 'invoice-new' %}">New invoice</a>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

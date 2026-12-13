@@ -1,0 +1,47 @@
+<h3>Line items</h3>
+<table>
+  <thead><tr><th>Description</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num">Line total</th><th></th></tr></thead>
+  <tbody>
+    {% for item in items %}
+      <tr>
+        <td>{{ item.description }}</td>
+        <td class="num">{{ item.quantity }}</td>
+        <td class="num">{{ item.unit_price }}</td>
+        <td class="num">{{ item.total }}</td>
+        <td>
+          {% if invoice.is_editable %}
+            <button class="ghost"
+                    hx-post="{% url 'item-delete' item.pk %}"
+                    hx-target="#items"
+                    hx-swap="innerHTML">Remove</button>
+          {% endif %}
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="5" class="muted">No line items yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<div style="margin-top:12px">
+  <div class="total-line"><span>Subtotal</span><span>{{ subtotal }}</span></div>
+  <div class="total-line"><span>Tax ({{ invoice.tax_rate }}%)</span><span>{{ tax }}</span></div>
+  <div class="total-line"><b>Total</b><b>{{ total }}</b></div>
+</div>
+
+{% if invoice.is_editable %}
+  <form class="row" style="margin-top:16px"
+        hx-post="{% url 'item-add' invoice.pk %}"
+        hx-target="#items"
+        hx-swap="innerHTML">
+    {% csrf_token %}
+    <div style="flex:3">{{ item_form.description }}</div>
+    <div style="flex:1">{{ item_form.quantity }}</div>
+    <div style="flex:1">{{ item_form.unit_price }}</div>
+    <button type="submit">Add line</button>
+  </form>
+  {% if item_form.errors %}<div class="error">{{ item_form.errors }}</div>{% endif %}
+{% else %}
+  <p class="muted">This invoice is {{ invoice.get_status_display|lower }}; line items are locked.</p>
+{% endif %}
+{% if error %}<div class="error">{{ error }}</div>{% endif %}

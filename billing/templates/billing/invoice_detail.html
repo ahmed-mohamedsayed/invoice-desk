@@ -1,0 +1,32 @@
+{% extends "billing/base.html" %}
+{% block title %}{{ invoice.number }}{% endblock %}
+{% block content %}
+  <p><a href="{% url 'invoice-list' %}">&larr; Invoices</a></p>
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <div>
+        <h2>{{ invoice.number }}</h2>
+        <p class="muted">{{ invoice.client.name }} &middot; issued {{ invoice.issue_date|date:"d M Y" }} &middot; due {{ invoice.due_date|date:"d M Y" }}</p>
+      </div>
+      <div>
+        <span class="badge {{ invoice.status }}">{{ invoice.get_status_display }}</span>
+        {% if invoice.is_overdue %}<span class="late">{{ invoice.days_overdue }} days overdue</span>{% endif %}
+      </div>
+    </div>
+    {% if invoice.notes %}<p class="muted">{{ invoice.notes }}</p>{% endif %}
+    <form class="row" method="post" action="{% url 'invoice-status' invoice.pk %}">
+      {% csrf_token %}
+      <select name="status" style="width:160px">
+        {% for value, label in invoice.Status.choices %}
+          <option value="{{ value }}" {% if invoice.status == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="ghost">Update status</button>
+      <span class="muted">draft &rarr; sent &rarr; paid; anything can be voided until it is paid</span>
+    </form>
+  </div>
+
+  <div class="card" id="items">
+    {% include "billing/_items.html" %}
+  </div>
+{% endblock %}

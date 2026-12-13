@@ -1,0 +1,14 @@
+{% extends "billing/base.html" %}
+{% block title %}New invoice{% endblock %}
+{% block content %}
+  <p><a href="{% url 'invoice-list' %}">&larr; Invoices</a></p>
+  <div class="card">
+    <h2>New invoice</h2>
+    <p class="muted">The number is assigned when you save, in sequence for the year.</p>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Create draft</button>
+    </form>
+  </div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "billing/base.html" %}
+{% block title %}Invoices{% endblock %}
+{% block content %}
+  <div class="counters">
+    <div class="counter"><b>{{ counters.count }}</b>invoices</div>
+    <div class="counter"><b>{{ counters.draft }}</b>draft</div>
+    <div class="counter"><b>{{ counters.sent }}</b>sent</div>
+    <div class="counter"><b>{{ counters.paid }}</b>paid</div>
+    <div class="counter"><b>{{ counters.overdue }}</b>overdue</div>
+    <div class="counter"><b>{{ counters.outstanding }}</b>outstanding</div>
+  </div>
+
+  <div class="card">
+    <form class="row" hx-get="{% url 'invoice-list' %}" hx-target="#invoices" hx-swap="innerHTML" hx-trigger="change">
+      <select name="status" style="width:200px">
+        <option value="all" {% if status == "all" %}selected{% endif %}>All statuses</option>
+        {% for value, label in statuses %}
+          <option value="{{ value }}" {% if status == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </form>
+  </div>
+
+  <div class="card">
+    <div id="invoices">
+      {% include "billing/_invoice_table.html" %}
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Add a client</h3>
+    <form method="post" action="{% url 'client-add' %}" class="row">
+      {% csrf_token %}
+      <div style="flex:2">{{ client_form.name }}</div>
+      <div style="flex:2">{{ client_form.email }}</div>
+      <button type="submit" class="ghost">Save client</button>
+    </form>
+  </div>
+{% endblock %}
